@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Color tokens === */
+  --color-ink-950: #06080d;
+  --color-ink-900: #0b0e14;
+  --color-ink-800: #11151e;
+  --color-ink-700: #181d29;
+  --color-ink-600: #232938;
+  --color-ink-500: #323a4d;
+  --color-ink-400: #555f76;
+  --color-mist-300: #8b93a7;
+  --color-mist-200: #b8bfcf;
+  --color-mist-100: #e3e6ed;
+  --color-mist-50: #f5f6f9;
+
+  --color-signal-green: #2fb870;
+  --color-signal-green-soft: #1e7a4c;
+  --color-signal-red: #e5484d;
+  --color-signal-red-soft: #7a2326;
+  --color-signal-amber: #f5a623;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-mist-100);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Scan result flash animations — the signature moment of the app */
+@keyframes sweep-green {
+  0% { transform: translateY(100%); opacity: 0; }
+  15% { opacity: 1; }
+  60% { opacity: 0.9; }
+  100% { transform: translateY(0%); opacity: 0; }
+}
+
+.animate-sweep-green {
+  animation: sweep-green 900ms ease-out forwards;
+}
+
+@keyframes pulse-red-bg {
+  0%, 100% { opacity: 0.2; }
+  20% { opacity: 0.6; }
+  40% { opacity: 0.3; }
+  60% { opacity: 0.6; }
+  80% { opacity: 0.3; }
+}
+
+.animate-pulse-red-bg {
+  animation: pulse-red-bg 1100ms ease-in-out forwards;
+}
+
+@keyframes fade-in-fast {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in-fast {
+  animation: fade-in-fast 180ms ease-out forwards;
+}
+
+@keyframes scan-line {
+  0% { top: 8%; }
+  50% { top: 88%; }
+  100% { top: 8%; }
+}
+
+.animate-scan-line {
+  animation: scan-line 2.4s ease-in-out infinite;
+}
